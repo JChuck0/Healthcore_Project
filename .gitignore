@@ -1,0 +1,62 @@
+# =============================================================================
+# HealthCore Platform — .gitignore
+# =============================================================================
+
+# --- Secrets and local configuration ----------------------------------------
+# Every service documents its variables in a committed .env.example.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# --- Protected health information (PHI) -------------------------------------
+# Real patient data is NEVER committed. Keep it only in these locations.
+data/private/
+**/private-data/
+scripts/incidents-healthcore.csv
+*.phi.csv
+*.phi.json
+
+# --- Local databases and generated data ---------------------------------------
+db.json
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- Node / frontend ----------------------------------------------------------
+node_modules/
+.next/
+.vite/
+coverage/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Logs ---------------------------------------------------------------------
+*.log
+logs/
+
+# --- Editors and operating systems --------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
